@@ -1,0 +1,9 @@
+[component]
+name = "hostnamectl"
+description = "System hostname and identity management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["hostname", "system-identity"]
+depends = []
+entrypoint = "sigmaos-hostnamectl"
