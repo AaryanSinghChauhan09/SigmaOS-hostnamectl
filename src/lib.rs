@@ -6,6 +6,13 @@
 #![forbid(unsafe_code)]
 
 use chrono::{DateTime, Utc};
+pub mod system;
+
+pub use system::{
+    kernel_hostname, kernel_release, read_machine_info, read_static_hostname, set_kernel_hostname,
+    write_pretty_hostname, write_static_hostname,
+};
+
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
@@ -141,10 +148,7 @@ impl HostIdentity {
             if label.is_empty() || label.len() > 63 {
                 return Err(HostnameError::InvalidHostname(name.to_string()));
             }
-            if !label
-                .chars()
-                .all(|c| c.is_ascii_alphanumeric() || c == '-')
-            {
+            if !label.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
                 return Err(HostnameError::InvalidHostname(name.to_string()));
             }
             if label.starts_with('-') || label.ends_with('-') {
@@ -199,7 +203,10 @@ impl HostnameManager {
             let hostname = std::env::var("HOSTNAME").unwrap_or_else(|_| "sigmaos".to_string());
             HostIdentity::new(hostname)?
         };
-        Ok(Self { identity, state_path })
+        Ok(Self {
+            identity,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -207,7 +214,10 @@ impl HostnameManager {
         if let Some(parent) = self.state_path.parent() {
             fs::create_dir_all(parent)?;
         }
-        fs::write(&self.state_path, serde_json::to_string_pretty(&self.identity)?)?;
+        fs::write(
+            &self.state_path,
+            serde_json::to_string_pretty(&self.identity)?,
+        )?;
         Ok(())
     }
 
@@ -218,7 +228,8 @@ impl HostnameManager {
 
     /// Sets the pretty hostname.
     pub fn set_pretty(&mut self, name: Option<&str>) {
-        self.identity.set_pretty_hostname(name.map(|s| s.to_string()));
+        self.identity
+            .set_pretty_hostname(name.map(|s| s.to_string()));
     }
 
     /// Sets the chassis type.
@@ -333,7 +344,10 @@ mod tests {
         let loaded = HostnameManager::new(path).unwrap();
         assert_eq!(loaded.identity.static_hostname, "testbox");
         assert_eq!(loaded.identity.chassis, ChassisType::Desktop);
-        assert_eq!(loaded.identity.pretty_hostname, Some("Test Box".to_string()));
+        assert_eq!(
+            loaded.identity.pretty_hostname,
+            Some("Test Box".to_string())
+        );
     }
 
     #[test]

@@ -1,4 +1,7 @@
-use sigmaos_hostnamectl::{ChassisType, HostnameManager};
+use sigmaos_hostnamectl::{
+    kernel_hostname, kernel_release, read_machine_info, read_static_hostname, set_kernel_hostname,
+    write_pretty_hostname, write_static_hostname, ChassisType, HostnameManager,
+};
 use std::path::PathBuf;
 use std::process;
 
@@ -23,6 +26,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("  set-kernel <release>    Set kernel release");
         eprintln!("  lock | unlock            Lock/unlock hostname");
         eprintln!("  path                    Show state path");
+        eprintln!("  system                  Show live system hostname state");
+        eprintln!(
+            "  apply                   Write identity to /etc/hostname + machine-info + kernel"
+        );
         process::exit(1);
     }
 
@@ -85,9 +92,45 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             mgr.save()?;
             println!("Kernel release set");
         }
-        "lock" => { mgr.set_locked(true); mgr.save()?; println!("Locked"); }
-        "unlock" => { mgr.set_locked(false); mgr.save()?; println!("Unlocked"); }
+        "lock" => {
+            mgr.set_locked(true);
+            mgr.save()?;
+            println!("Locked");
+        }
+        "unlock" => {
+            mgr.set_locked(false);
+            mgr.save()?;
+            println!("Unlocked");
+        }
         "path" => println!("{}", state_path().display()),
+        "system" => {
+            match read_static_hostname() {
+                Ok(h) => println!("Static:   {h}"),
+                Err(e) => println!("Static:   <unreadable: {e}>"),
+            }
+            let mi = read_machine_info();
+            match mi.get("PRETTY_HOSTNAME") {
+                Some(p) => println!("Pretty:   {p}"),
+                None => println!("Pretty:   <unset>"),
+            }
+            if let Some(c) = mi.get("CHASSIS") {
+                println!("Chassis:  {c}");
+            }
+            println!("Kernel:   {}", kernel_hostname());
+            println!("Release:  {}", kernel_release());
+        }
+        "apply" => {
+            write_static_hostname(&mgr.identity.static_hostname)?;
+            match &mgr.identity.pretty_hostname {
+                Some(p) => write_pretty_hostname(Some(p))?,
+                None => write_pretty_hostname(None)?,
+            }
+            println!("Wrote /etc/hostname and /etc/machine-info");
+            match set_kernel_hostname(&mgr.identity.static_hostname) {
+                Ok(()) => println!("Kernel hostname set (may require privileges)"),
+                Err(e) => eprintln!("kernel hostname: {e} (continuing)"),
+            }
+        }
         _ => {
             eprintln!("Unknown command: {}", args[1]);
             process::exit(1);
