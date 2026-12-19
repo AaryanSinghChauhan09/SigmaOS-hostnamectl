@@ -1,6 +1,6 @@
 ---
 name: sigmaos-hostnamectl-maintenance
-description: Maintain SigmaOS-hostnamectl (system): System hostname and identity management
+description: "Maintain SigmaOS-hostnamectl (system): System hostname and identity management"
 ---
 
 # SigmaOS-hostnamectl Maintenance & Parity Skill
