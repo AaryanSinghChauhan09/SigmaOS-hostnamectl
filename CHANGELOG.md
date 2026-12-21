@@ -1,12 +1,13 @@
 # Changelog
 
-All notable changes to `SigmaOS-hostnamectl` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: System hostname and identity management
+- Add real system hostname state (/etc/hostname, machine-info, kernel) (2026-12-07, `081f68c`)
+- Add CONTRIBUTING.md (2026-12-02, `79bdce4`)
+- initial hostnamectl implementation (2026-11-30, `2e9ac00`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `e551344`)
