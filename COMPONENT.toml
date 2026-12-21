@@ -7,3 +7,6 @@ category = "system"
 provides = ["hostname", "system-identity"]
 depends = []
 entrypoint = "sigmaos-hostnamectl"
+
+[maturity]
+status = "implemented"
