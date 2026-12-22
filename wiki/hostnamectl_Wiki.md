@@ -6,7 +6,7 @@ System hostname and identity management
 
 SigmaOS-hostnamectl is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-hostnamectl`
 
 **Depends on:** (none)
 

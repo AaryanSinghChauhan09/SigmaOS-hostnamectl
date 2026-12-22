@@ -8,5 +8,9 @@ provides = ["hostname", "system-identity"]
 depends = []
 entrypoint = "sigmaos-hostnamectl"
 
+[contract]
+provides = ["sigmaos-hostnamectl"]
+depends_on = []
+
 [maturity]
 status = "implemented"
