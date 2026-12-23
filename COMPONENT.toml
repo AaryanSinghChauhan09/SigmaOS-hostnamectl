@@ -4,7 +4,7 @@ description = "System hostname and identity management"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "system"
+category = "System Services"
 entrypoint = "sigmaos-hostnamectl"
 
 [contract]
