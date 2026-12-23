@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["hostname", "system-identity"]
-depends = []
 entrypoint = "sigmaos-hostnamectl"
 
 [contract]
-provides = ["sigmaos-hostnamectl"]
+provides = ["sigmaos-hostnamectl", "hostname", "system-identity"]
 depends_on = []
 
 [maturity]
