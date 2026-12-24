@@ -41,5 +41,5 @@ cargo test
 
 ## See Also
 
-- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — SigmaOS network configuration for hosts, DNS, and network interfaces
-- [SigmaOS-dhcp-client](https://github.com/AaryanSinghChauhan09/SigmaOS-dhcp-client) — SigmaOS DHCP client — lease management with JSON state persistence
+- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — Network configuration for hosts, DNS, and network interfaces
+- [SigmaOS-dhcp-client](https://github.com/AaryanSinghChauhan09/SigmaOS-dhcp-client) — DHCP client — lease management with JSON state persistence
